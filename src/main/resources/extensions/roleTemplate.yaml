@@ -1,0 +1,26 @@
+apiVersion: v1alpha1
+kind: "Role"
+metadata:
+  name: role-template-comment-migrate-manage
+  labels:
+    halo.run/role-template: "true"
+  annotations:
+    rbac.authorization.halo.run/module: "CommentMigrate"
+    rbac.authorization.halo.run/display-name: "评论迁移"
+    rbac.authorization.halo.run/ui-permissions: |
+      ["plugin:comment:migrate:manage"]
+rules:
+  # Import creates comments/replies; export lists them. Nothing here
+  # needs update/delete, and the previous nonResourceURLs: ["*"] rule
+  # granted far more than this plugin uses.
+  - apiGroups: [ "content.halo.run" ]
+    resources: [ "comments", "replies" ]
+    verbs: [ "get", "list", "create" ]
+  # Export resolves page URLs/titles from posts and single pages.
+  - apiGroups: [ "content.halo.run" ]
+    resources: [ "posts", "singlepages" ]
+    verbs: [ "get", "list" ]
+  # Export resolves registered-user owners to their email addresses.
+  - apiGroups: [ "" ]
+    resources: [ "users" ]
+    verbs: [ "get", "list" ]

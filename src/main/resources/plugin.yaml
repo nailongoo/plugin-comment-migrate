@@ -1,0 +1,20 @@
+apiVersion: plugin.halo.run/v1alpha1
+kind: Plugin
+metadata:
+  name: plugin-comment-migrate
+spec:
+  enabled: true
+  requires: ">=2.24.0"
+  version: "1.1.1"
+  author:
+    name: 困困鱼 / Muse
+    website: https://github.com/nailongoo
+  logo: logo.webp
+  homepage: https://github.com/nailongoo/plugin-comment-migrate
+  repo: https://github.com/nailongoo/plugin-comment-migrate
+  issues: https://github.com/nailongoo/plugin-comment-migrate/issues
+  displayName: "评论迁移"
+  description: "支持 Artalk、Twikoo、Waline 与 Halo 之间的评论双向迁移（导入与导出）"
+  license:
+    - name: "GPL-3.0"
+      url: "https://github.com/nailongoo/plugin-comment-migrate/blob/main/LICENSE"
